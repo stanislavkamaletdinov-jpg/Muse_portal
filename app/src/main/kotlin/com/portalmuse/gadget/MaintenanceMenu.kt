@@ -259,8 +259,8 @@ class MaintenanceMenu(
         activity.getString(R.string.maintenance_screen),
         buildList {
             add(Entry(activity.getString(R.string.screen_night_mode, nightSummary()), ::nightMenu))
-            add(Entry(activity.getString(R.string.screen_theme, settings.theme.label)) {
-                choose(tr("Theme", "Thème"), Theme.entries.map { it.label }, settings.theme.ordinal) {
+            add(Entry(activity.getString(R.string.screen_theme, themeLabel(settings.theme))) {
+                choose(activity.getString(R.string.screen_theme_title), Theme.entries.map { themeLabel(it) }, settings.theme.ordinal) {
                     settings.theme = Theme.entries[it]
                 }
             })
@@ -303,6 +303,16 @@ class MaintenanceMenu(
                 add(Entry(activity.getString(R.string.screen_allow_startup), ::allowBootScreen))
             }
         },
+    )
+
+    private fun themeLabel(theme: Theme): String = activity.getString(
+        when (theme) {
+            Theme.BLACK -> R.string.theme_black
+            Theme.MIDNIGHT -> R.string.theme_midnight
+            Theme.WARM -> R.string.theme_warm
+            Theme.FOREST -> R.string.theme_forest
+            Theme.CONTRAST -> R.string.theme_contrast
+        }
     )
 
     private fun chooseWidgets() {

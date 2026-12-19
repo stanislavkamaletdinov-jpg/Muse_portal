@@ -45,4 +45,14 @@
     <string name="screen_night_active">on, %1$s</string>
     <string name="screen_night_no_schedule">no schedule</string>
 
+    <!-- Theme -->
+    <string name="screen_theme_title">Theme</string>
+    <string name="theme_black">Black</string>
+    <string name="theme_midnight">Midnight blue</string>
+    <string name="theme_warm">Warm</string>
+    <string name="theme_forest">Forest</string>
+    <string name="theme_contrast">High contrast</string>
+
+
+
 </resources>
